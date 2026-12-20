@@ -125,7 +125,7 @@ const Clubs = () => {
       description: "Cloud computing and AWS certification training",
       color: "#9C27B0", // Purple
       gradient: "from-purple-400 to-purple-600",
-      link: "https://cspit.charusat.ac.in/club/AWS",
+      link: "https://awssbg.charusat.ac.in/",
     },
     {
       id: "DS",
