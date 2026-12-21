@@ -30,8 +30,7 @@ const menuStructure = {
   },
   labEquipments: {
     label: "Lab Equipments",
-    path: "https://charusat.edu.in/cspit/it/assets/files/it_equipments.pdf",
-    external: true,
+    path: "#",
   },
   studentCorner: {
     label: "Student Corner",
@@ -181,6 +180,9 @@ const Navbar = () => {
     setMobileMenuOpen(false);
     setShowSearch(false);
     setHoverPath([]);
+    if (!path || path === "#") {
+      return;
+    }
     if (external) {
       window.open(path, "_blank", "noopener noreferrer");
     } else if (path.startsWith("/#")) {

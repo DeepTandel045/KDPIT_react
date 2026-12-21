@@ -204,7 +204,7 @@ const Certifications = () => {
       logo: "images/certifications/AWS_Academy_logo.webp",
       description: "Cloud computing certifications from Amazon Web Services",
       officialLink: "https://aws.amazon.com/certification/",
-      contact: "sanketsuthar.it@charusat.ac.in",
+      contact: "ravipatel.it@charusat.ac.in",
     },
     {
       id: 2,
