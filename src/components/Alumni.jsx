@@ -97,6 +97,15 @@ const Alumni = () => {
       company: 'Google',
       linkedin: 'https://www.linkedin.com/in/mann-mehta-b3633b172/',
       logo: '/images/alumni/logo/Google.png'
+    },
+    {
+      id: 11,
+      name: 'Manush Parikh',
+      image: '/images/alumni/Manush_Parikh.jpg',
+      position: '',
+      company: 'ScaleCapacity',
+      linkedin: 'https://www.linkedin.com/in/manush-parikh/',
+      logo: '/images/alumni/logo/ScaleCapacity.jpg'
     }
   ];
 
