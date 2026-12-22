@@ -9,7 +9,7 @@ const Hero = () => {
     {
       id: 1,
       image: "/images/extra/1.jpg",
-      title: "Welcome to Information Technology Department",
+      title: "Welcome to Smt. Kundanben Dinsha Patel Department of Information Technology",
       subtitle: "Shaping the future through technology and innovation",
       btnText: "Explore Programs",
       btnLink: "#about"
