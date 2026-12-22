@@ -3,8 +3,6 @@ import { motion } from "framer-motion";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faCalendarAlt,
-  faSearch,
-  faTimes,
   faTimesCircle,
 } from "@fortawesome/free-solid-svg-icons";
 
@@ -35,7 +33,6 @@ const AchievementsSection = () => {
   const [filter, setFilter] = useState("all");
   const [yearFilter, setYearFilter] = useState("all");
   const [visibleCount, setVisibleCount] = useState(INITIAL_VISIBLE_COUNT);
-  const [searchTerm, setSearchTerm] = useState("");
   const [popupImage, setPopupImage] = useState(null);
 
   const studentsAll = useMemo(
@@ -57,24 +54,15 @@ const AchievementsSection = () => {
   }, [studentsAll, facultyAll]);
 
   const yearSections = useMemo(() => {
-    const query = searchTerm.trim().toLowerCase();
-    const matchesSearch = (achievement) => {
-      if (!query) return true;
-      return (
-        achievement.title.toLowerCase().includes(query) ||
-        achievement.year.toLowerCase().includes(query)
-      );
-    };
-
     const targetYears =
       yearFilter === "all" ? availableYears : [yearFilter];
 
     return targetYears.map((year) => {
       const studentsFiltered = studentsAll.filter(
-        (item) => item.year === year && matchesSearch(item)
+        (item) => item.year === year
       );
       const facultyFiltered = facultyAll.filter(
-        (item) => item.year === year && matchesSearch(item)
+        (item) => item.year === year
       );
 
       let items = [];
@@ -88,7 +76,7 @@ const AchievementsSection = () => {
 
       return { year, items };
     });
-  }, [availableYears, facultyAll, filter, searchTerm, studentsAll, yearFilter]);
+  }, [availableYears, facultyAll, filter, studentsAll, yearFilter]);
 
   const totalMatchingCount = yearSections.reduce(
     (sum, section) => sum + section.items.length,
@@ -112,11 +100,6 @@ const AchievementsSection = () => {
 
   const handleYearChange = (nextYear) => {
     setYearFilter(nextYear);
-    setVisibleCount(INITIAL_VISIBLE_COUNT);
-  };
-
-  const handleSearchChange = (value) => {
-    setSearchTerm(value);
     setVisibleCount(INITIAL_VISIBLE_COUNT);
   };
 
@@ -178,163 +161,124 @@ const AchievementsSection = () => {
           ))}
         </div>
 
-        {/* Category Filters & Search */}
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-10 gap-4">
-          <div className="flex flex-wrap gap-2">
-            <button
-              onClick={() => handleCategoryChange("all")}
-              className={`px-6 py-2 rounded-full text-sm font-medium transition-all duration-300 ${
-                filter === "all"
-                  ? "bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-md hover:shadow-lg"
-                  : "bg-white text-gray-700 border border-gray-300 hover:border-indigo-400 hover:text-indigo-600"
-              }`}
-            >
-              All
-            </button>
-            <button
-              onClick={() => handleCategoryChange("student")}
-              className={`px-6 py-2 rounded-full text-sm font-medium transition-all duration-300 ${
-                filter === "student"
-                  ? "bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-md hover:shadow-lg"
-                  : "bg-white text-gray-700 border border-gray-300 hover:border-indigo-400 hover:text-indigo-600"
-              }`}
-            >
-              Student Achievements
-            </button>
-            <button
-              onClick={() => handleCategoryChange("faculty")}
-              className={`px-6 py-2 rounded-full text-sm font-medium transition-all duration-300 ${
-                filter === "faculty"
-                  ? "bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-md hover:shadow-lg"
-                  : "bg-white text-gray-700 border border-gray-300 hover:border-indigo-400 hover:text-indigo-600"
-              }`}
-            >
-              Faculty Achievements
-            </button>
-          </div>
-
-          <div className="relative w-full md:w-64">
-            <input
-              type="text"
-              placeholder="Search achievements..."
-              value={searchTerm}
-              onChange={(e) => handleSearchChange(e.target.value)}
-              className="w-full px-6 py-2 pl-10 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all duration-300"
-            />
-            <FontAwesomeIcon
-              icon={faSearch}
-              className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"
-            />
-            {searchTerm && (
-              <button
-                onClick={() => handleSearchChange("")}
-                className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600"
-              >
-                <FontAwesomeIcon icon={faTimes} />
-              </button>
-            )}
-          </div>
+        {/* Category Filters */}
+        <div className="flex flex-wrap items-center justify-center gap-2 mb-10">
+          <button
+            onClick={() => handleCategoryChange("all")}
+            className={`px-6 py-2 rounded-full text-sm font-medium transition-all duration-300 ${
+              filter === "all"
+                ? "bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-md hover:shadow-lg"
+                : "bg-white text-gray-700 border border-gray-300 hover:border-indigo-400 hover:text-indigo-600"
+            }`}
+          >
+            All
+          </button>
+          <button
+            onClick={() => handleCategoryChange("student")}
+            className={`px-6 py-2 rounded-full text-sm font-medium transition-all duration-300 ${
+              filter === "student"
+                ? "bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-md hover:shadow-lg"
+                : "bg-white text-gray-700 border border-gray-300 hover:border-indigo-400 hover:text-indigo-600"
+            }`}
+          >
+            Student Achievements
+          </button>
+          <button
+            onClick={() => handleCategoryChange("faculty")}
+            className={`px-6 py-2 rounded-full text-sm font-medium transition-all duration-300 ${
+              filter === "faculty"
+                ? "bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-md hover:shadow-lg"
+                : "bg-white text-gray-700 border border-gray-300 hover:border-indigo-400 hover:text-indigo-600"
+            }`}
+          >
+            Faculty Achievements
+          </button>
         </div>
 
         {/* Year-wise Achievement Sections */}
-        {searchTerm.trim() && totalMatchingCount === 0 ? (
-          <div className="text-center py-12 bg-white/80 rounded-2xl border border-gray-200">
-            <p className="text-gray-600 text-base mb-4">
-              No achievements matched "{searchTerm}".
-            </p>
-            <button
-              onClick={() => handleSearchChange("")}
-              className="px-6 py-2 rounded-full bg-indigo-600 text-white text-sm font-medium hover:bg-indigo-700 transition-colors"
-            >
-              Clear Search
-            </button>
-          </div>
-        ) : (
-          <div className="space-y-14">
-            {visibleSections.map((section) => {
-              const showEmptySection =
-                section.items.length === 0 && !searchTerm.trim();
-              if (section.visibleItems.length === 0 && !showEmptySection) {
-                return null;
-              }
+        <div className="space-y-14">
+          {visibleSections.map((section) => {
+            const showEmptySection = section.items.length === 0;
+            if (section.visibleItems.length === 0 && !showEmptySection) {
+              return null;
+            }
 
-              return (
-                <div key={section.year}>
-                  <div className="flex items-center justify-between border-b border-gray-200 pb-3 mb-6">
-                    <div className="flex items-center gap-3">
-                      <span className="inline-block w-2.5 h-7 rounded-full bg-gradient-to-b from-indigo-600 to-purple-600"></span>
-                      <h3 className="text-2xl font-bold text-gray-800">
-                        Academic Year {section.year}
-                      </h3>
-                    </div>
-                    <span className="px-3.5 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-100">
-                      {section.items.length}{" "}
-                      {section.items.length === 1
-                        ? "Achievement"
-                        : "Achievements"}
-                    </span>
+            return (
+              <div key={section.year}>
+                <div className="flex items-center justify-between border-b border-gray-200 pb-3 mb-6">
+                  <div className="flex items-center gap-3">
+                    <span className="inline-block w-2.5 h-7 rounded-full bg-gradient-to-b from-indigo-600 to-purple-600"></span>
+                    <h3 className="text-2xl font-bold text-gray-800">
+                      Academic Year {section.year}
+                    </h3>
                   </div>
-
-                  {showEmptySection ? (
-                    <div className="bg-white/80 border border-dashed border-gray-300 rounded-xl p-8 text-center text-gray-600">
-                      <p className="font-medium text-gray-700">
-                        No {filter === "all" ? "" : `${filter} `}achievements added for {section.year} yet.
-                      </p>
-                      <p className="text-sm text-gray-500 mt-1">
-                        New student and faculty achievements for {section.year} will appear here once added.
-                      </p>
-                    </div>
-                  ) : (
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-                      {section.visibleItems.map((achievement) => (
-                        <motion.div
-                          key={`${achievement.category}-${achievement.id}`}
-                          initial={{ opacity: 0, y: 20 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          transition={{ duration: 0.3 }}
-                          whileHover={{ y: -10, scale: 1.05 }}
-                          className="relative bg-white rounded-xl shadow-md overflow-hidden cursor-pointer transition-all duration-100 hover:shadow-xl"
-                          onClick={() => handleImageClick(achievement.image)}
-                        >
-                          {/* Year Badge */}
-                          <div className="absolute top-4 left-4 z-20">
-                            <span className="bg-white/90 backdrop-blur-sm text-gray-800 text-xs font-semibold px-3 py-1 rounded-full shadow-md">
-                              {achievement.year}
-                            </span>
-                          </div>
-
-                          {/* Achievement Type Badge */}
-                          <div className="absolute top-4 right-4 z-20">
-                            {achievement.category === "faculty" ? (
-                              <span className="bg-gradient-to-r from-purple-500 to-pink-500 text-white text-xs font-bold px-3 py-1 rounded-full shadow-lg">
-                                Faculty
-                              </span>
-                            ) : (
-                              <span className="bg-gradient-to-r from-blue-500 to-indigo-500 text-white text-xs font-bold px-3 py-1 rounded-full shadow-lg">
-                                Student
-                              </span>
-                            )}
-                          </div>
-
-                          {/* Card Image */}
-                          <div className="relative h-72">
-                            <img
-                              src={achievement.image}
-                              alt={achievement.title}
-                              className="w-full h-full object-cover"
-                              loading="lazy"
-                            />
-                            <div className="absolute inset-0"></div>
-                          </div>
-                        </motion.div>
-                      ))}
-                    </div>
-                  )}
+                  <span className="px-3.5 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-100">
+                    {section.items.length}{" "}
+                    {section.items.length === 1
+                      ? "Achievement"
+                      : "Achievements"}
+                  </span>
                 </div>
-              );
-            })}
-          </div>
-        )}
+
+                {showEmptySection ? (
+                  <div className="bg-white/80 border border-dashed border-gray-300 rounded-xl p-8 text-center text-gray-600">
+                    <p className="font-medium text-gray-700">
+                      No {filter === "all" ? "" : `${filter} `}achievements added for {section.year} yet.
+                    </p>
+                    <p className="text-sm text-gray-500 mt-1">
+                      New student and faculty achievements for {section.year} will appear here once added.
+                    </p>
+                  </div>
+                ) : (
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                    {section.visibleItems.map((achievement) => (
+                      <motion.div
+                        key={`${achievement.category}-${achievement.id}`}
+                        initial={{ opacity: 0, y: 20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.3 }}
+                        whileHover={{ y: -10, scale: 1.05 }}
+                        className="relative bg-white rounded-xl shadow-md overflow-hidden cursor-pointer transition-all duration-100 hover:shadow-xl"
+                        onClick={() => handleImageClick(achievement.image)}
+                      >
+                        {/* Year Badge */}
+                        <div className="absolute top-4 left-4 z-20">
+                          <span className="bg-white/90 backdrop-blur-sm text-gray-800 text-xs font-semibold px-3 py-1 rounded-full shadow-md">
+                            {achievement.year}
+                          </span>
+                        </div>
+
+                        {/* Achievement Type Badge */}
+                        <div className="absolute top-4 right-4 z-20">
+                          {achievement.category === "faculty" ? (
+                            <span className="bg-gradient-to-r from-purple-500 to-pink-500 text-white text-xs font-bold px-3 py-1 rounded-full shadow-lg">
+                              Faculty
+                            </span>
+                          ) : (
+                            <span className="bg-gradient-to-r from-blue-500 to-indigo-500 text-white text-xs font-bold px-3 py-1 rounded-full shadow-lg">
+                              Student
+                            </span>
+                          )}
+                        </div>
+
+                        {/* Card Image */}
+                        <div className="relative h-72">
+                          <img
+                            src={achievement.image}
+                            alt={achievement.title}
+                            className="w-full h-full object-cover"
+                            loading="lazy"
+                          />
+                          <div className="absolute inset-0"></div>
+                        </div>
+                      </motion.div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
 
         {/* View More Button */}
         {visibleCount < totalMatchingCount && (
